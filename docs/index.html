@@ -97,7 +97,7 @@
       <a href="#who">Who it's for</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
-      <a class="gh" href="https://github.com/aigamer-dev/linkedin-mcp">GitHub</a>
+      <a class="gh" href="https://github.com/saba-io365/linkedin-mcp">Fork on GitHub</a>
     </div>
   </div>
 </nav>
@@ -106,11 +106,11 @@
 <header class="hero">
   <div class="wrap">
     <h1>Let your AI agent work with your LinkedIn.</h1>
-    <p class="lead">linkedin-mcp is an open-source <a href="https://modelcontextprotocol.io">MCP</a> connector. Add one URL to Claude, Cursor, OpenClaw or any MCP client, sign in with LinkedIn, and your agent can read your profile basics and publish posts after you approve them. No developer app, no keys.</p>
+    <p class="lead">linkedin-mcp is an open-source <a href="https://modelcontextprotocol.io">MCP</a> connector. Add one URL to Claude, Cursor, OpenClaw or any MCP client, sign in with LinkedIn, and your agent can read your profile basics and publish posts after you approve them. The hosted connector shown below is operated by the upstream maintainer.</p>
     <div class="cta">
       <a class="btn primary" href="#hosted">Connect in 30 seconds</a>
       <a class="btn" href="#install">Run it locally instead</a>
-      <a class="btn" href="https://github.com/aigamer-dev/linkedin-mcp">GitHub</a>
+      <a class="btn" href="https://github.com/saba-io365/linkedin-mcp">Fork on GitHub</a>
     </div>
     <div class="cmd">
       <code id="cmd">https://linkedin-mcp.hariharankvasn.workers.dev/mcp</code>
@@ -183,7 +183,7 @@
     <h2>Connect in 30 seconds</h2>
     <p class="sub">The hosted connector works like any other connector in your assistant: add the URL, click Connect, approve. You never create a LinkedIn app or handle keys.</p>
     <p class="sub" style="margin-bottom:8px">Or add it to every agent on your machine with one command:</p>
-    <div class="cmd" style="margin-bottom:24px"><code>curl -fsSL https://raw.githubusercontent.com/aigamer-dev/linkedin-mcp/main/install.sh | bash -s -- --hosted</code></div>
+    <div class="cmd" style="margin-bottom:24px"><code>./install.sh --hosted --dry-run</code></div>
     <ol class="steps">
       <li><div><strong>Add the connector.</strong> In Claude, go to Settings → Connectors → Add custom connector and paste <code class="i">https://linkedin-mcp.hariharankvasn.workers.dev/mcp</code>. Other clients are in the table below.</div></li>
       <li><div><strong>Choose what to allow.</strong> A consent page shows which app is asking. You decide whether posting is allowed at all.</div></li>
@@ -196,7 +196,7 @@
       <tbody>
         <tr><td>Claude Code</td><td><code class="i">claude mcp add --transport http --scope user linkedin https://linkedin-mcp.hariharankvasn.workers.dev/mcp</code></td></tr>
         <tr><td>OpenClaw</td><td><code class="i">openclaw mcp add linkedin --url https://linkedin-mcp.hariharankvasn.workers.dev/mcp --transport streamable-http --auth oauth</code></td></tr>
-        <tr><td>Cursor / VS Code</td><td>Add the URL to <code class="i">mcp.json</code> (see the <a href="https://github.com/aigamer-dev/linkedin-mcp#fastest-the-hosted-connector">README</a>)</td></tr>
+        <tr><td>Cursor / VS Code</td><td>Add the URL to <code class="i">mcp.json</code> (see the <a href="https://github.com/saba-io365/linkedin-mcp#upstream-hosted-connector">README</a>)</td></tr>
         <tr><td>Any MCP client</td><td>Remote server with OAuth 2.1 and dynamic client registration</td></tr>
       </tbody>
     </table>
@@ -209,7 +209,7 @@
   <div class="wrap">
     <h2>Or run it locally with your own app</h2>
     <p class="sub">For people who want everything on their own machine and their own LinkedIn app. Needs Node.js 20+, npm and git. The installer finds the agents on your machine, builds the server and registers it. It backs up each config file before touching it.</p>
-    <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/aigamer-dev/linkedin-mcp/main/install.sh | bash</code></div>
+    <div class="cmd"><code>npm ci &amp;&amp; npm run build</code></div>
     <pre>./install.sh --list                  # see which agents were detected
 ./install.sh --agents claude,codex   # choose specific agents
 ./install.sh --dry-run               # preview changes

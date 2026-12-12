@@ -14,7 +14,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Update the transitive `cross-spawn` dependency to 7.1.2, fixing GHSA-ghv9-86vm-4v8m.
 - Update `zod` to 4.6.7, fixing GHSA-mrhx-c7xc-m3w5 (memory exhaustion when validating oversized constrained collections). This project's schemas never validated collections, so it was not exploitable here.
 
-## [0.1.0] - 2026-11-06
+## 0.1.0 - 2026-11-06
 
 ### Added
 - MCP server over stdio with two tools: `get_profile` and `create_post`.
@@ -27,4 +27,3 @@ All notable changes to this project are documented here. The format follows [Kee
 - MIT license.
 
 [Unreleased]: https://github.com/aigamer-dev/linkedin-mcp/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/aigamer-dev/linkedin-mcp/releases/tag/v0.1.0

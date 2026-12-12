@@ -11,7 +11,7 @@
 [![MCP](https://img.shields.io/badge/protocol-MCP-5aa2ff.svg)](https://modelcontextprotocol.io)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)](https://nodejs.org)
 
-[Website](https://aigamer-dev.github.io/linkedin-mcp/) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/aigamer-dev/linkedin-mcp/issues)
+[Upstream website](https://aigamer-dev.github.io/linkedin-mcp/) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Upstream issue tracker](https://github.com/aigamer-dev/linkedin-mcp/issues)
 
 </div>
 
@@ -31,9 +31,9 @@ Use a direct public HTTPS URL or raw base64 (including an image data URL) for a 
 
 LinkedIn does not offer profile editing, messaging, search or analytics to individual developers, so those are out of scope. See the [limits table](https://aigamer-dev.github.io/linkedin-mcp/#limits).
 
-## Fastest: the hosted connector
+## Upstream hosted connector
 
-No app to create, no keys, nothing to install. Add this URL as a remote MCP connector, click **Connect** and sign in to LinkedIn:
+The upstream maintainer operates this connector. Use it only if you trust the operator with the LinkedIn scopes you grant. The recovered fork does not operate this endpoint.
 
 ```text
 https://linkedin-mcp.hariharankvasn.workers.dev/mcp
@@ -48,37 +48,21 @@ https://linkedin-mcp.hariharankvasn.workers.dev/mcp
 | VS Code | add `{"servers":{"linkedin":{"type":"http","url":"https://linkedin-mcp.hariharankvasn.workers.dev/mcp"}}}` to your user `mcp.json` |
 | Any other MCP client | Use the URL; the server supports OAuth 2.1 with dynamic client registration |
 
-Or add it to every agent detected on your machine with one command (no Node, clone or build needed for the CLI-based agents):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/aigamer-dev/linkedin-mcp/main/install.sh | bash -s -- --hosted
-```
-
-Add `--agents claude,cursor` to choose, `--dry-run` to preview, `--uninstall` to remove, or `--url https://your-own-deployment/mcp` to point at your own deployment of [`worker/`](worker/).
-
 You approve on a consent page (including whether posting is allowed) and then on LinkedIn's own screen. LinkedIn's access lasts about 60 days, after which you reconnect. Posting is limited to 10 posts per day per member. See the [privacy policy](https://linkedin-mcp.hariharankvasn.workers.dev/privacy) for exactly what is stored (your LinkedIn member ID, name and an encrypted access token; never the text of your posts).
 
 Prefer to keep everything on your own machine, or to use your own LinkedIn app? Use the local version below.
 
 ## Run it locally (your own LinkedIn app)
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/aigamer-dev/linkedin-mcp/main/install.sh | bash
-```
-
-The script clones the repo to `~/.local/share/linkedin-mcp`, builds it, and registers it with every supported agent it finds. Then [connect your LinkedIn account](#connect-your-linkedin-account) (one time) and restart your agent.
-
-Prefer to read the script first, or choose agents yourself:
+From this checkout, run:
 
 ```bash
-git clone https://github.com/aigamer-dev/linkedin-mcp.git && cd linkedin-mcp
-./install.sh --list                      # which agents were detected
-./install.sh --agents claude,codex       # only these
-./install.sh --dry-run                   # show what would change
-./install.sh --uninstall                 # remove from detected agents
+npm ci
+npm run build
+cp -n .env.example .env
 ```
 
-Requires Node.js 20+, npm and git (macOS or Linux). Each config file is backed up as `*.bak.<timestamp>` before it is edited.
+Use Node.js 20 or later. Then [connect your LinkedIn account](#connect-your-linkedin-account-local-version-only) and configure your client below with the absolute path to this checkout. The included installer defaults to the upstream source.
 
 ## Install per agent
 
@@ -141,7 +125,7 @@ The hosted connector does this for you. For the local server, one time, about fi
 5. Authorize once, open the printed URL and approve:
 
    ```bash
-   cd ~/.local/share/linkedin-mcp && npm run auth
+   npm run auth
    ```
 
 6. Restart your agent.
